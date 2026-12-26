@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Contact — Pâtisserie Lynda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contactez la pâtisserie Lynda à Blida et passez votre commande.">
+    <link rel="icon" href="images/11272872.png">
+</head>
+
+<body>
+<div class="hearts-bg">
+  <span class="heart" style="--i:0">❤️</span>
+  <span class="heart" style="--i:1">💕</span>
+  <span class="heart" style="--i:2">❤️</span>
+  <span class="heart" style="--i:3">💗</span>
+  <span class="heart" style="--i:4">❤️</span>
+  <span class="heart" style="--i:5">💖</span>
+  <span class="heart" style="--i:6">❤️</span>
+  <span class="heart" style="--i:7">💕</span>
+</div>
+    <button id="retour-haut" aria-label="Retour en haut">↑</button>
+    <header class="header">
+
+
+        <div class="title-container">
+            <img src="images/11272872.png" alt="Lynda" class="logo">
+            <h1 class="desktop-only"> Soyez Les Bienvenus</h1>
+
+        </div>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Ouvrir le menu">
+        <label for="menu-toggle" class="hamburger" aria-hidden="true"><span></span></label>
+
+        <nav class="nav">
+            <ul class="menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="produit.html">Produits</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+
+
+    </header>
+
+    <main>
+        <section>
+            <h2>Nous trouver</h2>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d205312.77870036964!2d2.6353837740378294!3d36.48142220618589!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128f0c66865a4cd1%3A0xccfcf9c073646dfe!2sBlida!5e0!3m2!1sfr!2sdz!4v1792940421005!5m2!1sfr!2sdz"
+                class="location-map" title="Carte pour trouver la pâtisserie Lynda à Blida" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </section>
+
+        <form class="contact-form" id="form-contact" novalidate>
+            <fieldset>
+                <legend>Vos coordonnées</legend>
+                <label for="nom">Nom :</label>
+                <input type="text" id="nom" name="nom" autocomplete="name" required aria-describedby="erreur-nom">
+                <p class="erreur" id="erreur-nom" aria-live="polite"></p>
+
+                <label for="email">E-mail :</label>
+                <input type="email" id="email" name="email" autocomplete="email" required
+                    aria-describedby="erreur-email">
+                <p class="erreur" id="erreur-email" aria-live="polite"></p>
+
+                <label for="tel">Téléphone :</label>
+                <input type="tel" id="tel" name="tel" autocomplete="tel" placeholder="0779718139" required
+                    aria-describedby="erreur-tel">
+                <p class="erreur" id="erreur-tel" aria-live="polite"></p>
+            </fieldset>
+            <div>
+
+                <p class="erreur" id="erreur-nom"></p>
+                <p class="erreur" id="erreur-tel"></p>
+                <p class="erreur" id="erreur-produit"></p>
+                <p class="erreur" id="erreur-quantite"></p>
+                <p class="erreur" id="erreur-date"></p>
+                <div id="confirmation" class="cache">
+
+                </div>
+                <fieldset>
+                    <legend>Votre commande</legend>
+                    <p>Mode de réception :</p>
+                    <div>
+                        <input type="radio" id="retrait" name="reception" value="retrait" required
+                            aria-describedby="erreur-reception">
+                        <label for="retrait">Retrait en boutique</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="livraison" name="reception" value="livraison"
+                            aria-describedby="erreur-reception">
+                        <label for="livraison">Livraison à domicile</label>
+                    </div>
+                    <p class="erreur" id="erreur-reception" aria-live="polite"></p>
+
+                    <label for="produit">Produit :</label>
+                    <select id="produit" name="produit" required aria-describedby="erreur-produit">
+                        <option value="">-- Choisir un produit --</option>
+                        <option value="baklawa">Baklawa</option>
+                        <option value="eclair">Éclair</option>
+                        <option value="macarons">Macarons</option>
+                        <option value="mille-feuille">Mille-feuille</option>
+                    </select>
+                    <p class="erreur" id="erreur-produit" aria-live="polite"></p>
+
+                    <label for="quantite">Quantité (de 1 à 50) :</label>
+                    <input type="number" id="quantite" name="quantite" min="1" max="50" required
+                        aria-describedby="erreur-quantite">
+                    <p class="erreur" id="erreur-quantite" aria-live="polite"></p>
+
+                    <label for="date-retrait">Date de retrait :</label>
+                    <input type="date" id="date-retrait" name="date-retrait" required aria-describedby="erreur-date">
+                    <p class="erreur" id="erreur-date" aria-live="polite"></p>
+
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="5" cols="40"></textarea>
+                    <button type="submit" class="bouton">Envoyer</button>
+                    <p id="confirmation" class="cache" role="status" aria-live="polite"></p>
+                </fieldset>
+        </form>
+    </main>
+
+    <footer>
+        <div class="footer-colonnes">
+            <div class="Adresse">
+                <h3>Adress</h3>
+                <ul>
+                    <li>Adress: 59 boulvard bougarra Blida</li>
+                    <li>Tél : 0697218408 (mobile) </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>contact</h3>
+                <ul>
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    </li>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                </ul>
+            </div>
+            <div class="copyright">
+                <h3>copyright</h3>
+                <p>©2026 patisserie Lynda</p>
+            </div>
+
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

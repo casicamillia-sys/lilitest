@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>patisserie Lynda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pâtisserie Lynda à Blida : gâteaux non traditionnelle.">
+    <link rel="icon" href="images/11272872.png">
+
+
+</head>
+
+<body>
+<div class="hearts-bg">
+  <span class="heart" style="--i:0">❤️</span>
+  <span class="heart" style="--i:1">💕</span>
+  <span class="heart" style="--i:2">❤️</span>
+  <span class="heart" style="--i:3">💗</span>
+  <span class="heart" style="--i:4">❤️</span>
+  <span class="heart" style="--i:5">💖</span>
+  <span class="heart" style="--i:6">❤️</span>
+  <span class="heart" style="--i:7">💕</span>
+</div>
+    <button id="retour-haut" aria-label="Retour en haut">↑</button>
+
+    <header class="header">
+        <div class="title-container">
+            <img src="images/11272872.png" alt="Lynda" class="logo">
+            <br>
+            <h1 class="desktop-only"> Soyez Les Bienvenus</h1>
+        </div>
+
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Ouvrir le menu">
+        <label for="menu-toggle" class="hamburger" aria-hidden="true"><span></span></label>
+
+        <nav class="nav">
+            <ul class="menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="produit.html">Produits</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="slogan">lynda vous souhette la bienvenus </div>
+        <p id="message-accueil "></p>
+        <div class="deux-colonnes">
+            <section>
+                <h1> Lynda</h1>
+                <p><em> Bienvenue à la Pâtisserie Lynda ! Depuis 2010, nous préparons chaque jour des gâteaux
+                        traditionnels français avec des ingrédients de qualité : amandes, miel, beurre et fleur
+                        d'oranger.
+                        Que
+                        ce soit pour un mariage, l'Aïd ou simplement pour le plaisir, nous avons le gâteau qu'il vous
+                        faut.
+                    </em>
+                </p>
+            </section>
+            <div>
+                <figure>
+                    <img src="images/vitrine.webp" alt="ma nouvelle vitrine" width="400">
+                    <figcaption>Vitrine de la pâtisserie Lynda</figcaption>
+                </figure>
+                
+            </div>
+        </div>
+
+        <aside>
+            <p>Il faut plus de 30 feuilles de pâte très fines pour réaliser un seul plateau de baklawa </p>
+        </aside>
+        <section class="carosel-container" aria-label="Nos spécialités">
+            <h2>Nos spécialités</h2>
+            <div class="specialites-cards carosel-window">
+                <article class="specialite-card carousel-slide actif" aria-hidden="false">
+                    <img src="images/baklawa.webp" alt="Baklawa aux amandes et au miel">
+                    <h3>Baklawa</h3>
+                    <p>De fines feuilles de pâte garnies d'amandes et délicatement parfumées au miel.</p>
+                </article>
+                <article class="specialite-card carousel-slide" aria-hidden="true">
+                    <img src="images/Eclairs.webp" alt="Éclairs pâtissiers">
+                    <h3>Éclairs</h3>
+                    <p>Une pâte légère garnie d'une crème onctueuse pour une pause gourmande.</p>
+                </article>
+                <article class="specialite-card carousel-slide" aria-hidden="true">
+                    <img src="images/macarons.webp" alt="Macarons colorés">
+                    <h3>Macarons</h3>
+                    <p>De délicates coques croquantes avec un cœur tendre et savoureux.</p>
+                </article>
+            </div>
+            
+            <br>
+            <br>
+            <h3 class="lilia">Une de nos recettes</h3>
+            <p>
+                <a href="https://www.youtube.com/watch?v=q9haguycfbg" target="_blank" rel="noopener noreferrer">Voir la
+                    recette des macarons pour débutants sur YouTube</a>
+            </p>
+            <!-- HTML : une FAQ avec plusieurs questions -->
+
+            <div class="faq-container">
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Peut-on commander pour le jour même ?
+                    </button>
+                    <br>
+                    <div class="faq-reponse">
+                        <p>Oui, jusqu'à 10 h pour un retrait l'après-midi.</p>
+                    </div>
+                </div>
+                <br>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Livrez-vous à domicile ?
+                    </button>
+                    <br>
+                    <div class="faq-reponse">
+                        <p>Oui, dans toute la ville de Blida. La livraison est gratuite à partir de 3000 DA.</p>
+                    </div>
+                </div>
+                <br>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Combien de temps à l'avance commander un gâteau d'anniversaire ?
+                    </button>
+                    <br>
+                    <div class="faq-reponse">
+                        <p>Au moins 48 heures avant la date souhaitée.</p>
+                    </div>
+                </div>
+                <br>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Quels moyens de paiement acceptez-vous ?
+                    </button>
+                    <br>
+                    <div class="faq-reponse">
+                        <p>Espèces et carte CIB, en boutique ou à la livraison.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- … autres faq-item … -->
+
+
+        </section>
+    </main>
+    <footer>
+        <div class="footer-colonnes">
+            <div class="Adresse">
+                <h3>Adress</h3>
+                <ul>
+                    <li>Adress: 59 boulvard bougarra Blida</li>
+                    <li><a href="tel:0697218408">Call us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>contact</h3>
+                <ul>
+                    <li><a href="https://www.instagram.com/" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/" rel="noopener noreferrer">Facebook</a></li>
+                </ul>
+            </div>
+            <div class="copyright">
+                <h3>copyright</h3>
+                <p>©2026 patisserie Lynda</p>
+            </div>
+
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</h

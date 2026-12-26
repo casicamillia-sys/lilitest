@@ -1,0 +1,1257 @@
+/* ===== CHARTE PÂTISSERIE LYNDA =====
+ Rose framboise : #DFBBB1(titres, liens)
+ rose : #E43F6F (texte, pied de page)
+ Crème : #FFF8F0 (fond)
+ Doré : #D4A24C (touches)
+ Titres : Playfair Display — Texte : Poppins
+*/
+:root {
+  /* Echelle d'espacement reutilisee avec les variables ci-dessous. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 2.5rem;
+}
+
+/* Applique la meme methode de calcul des dimensions a tous les elements. */
+* {
+  box-sizing: border-box;
+}
+
+/* Styles generaux de la page. */
+body {
+  background-color: #FFF8F0;
+  color: #2d1c17;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+}
+
+/* Zone centrale principale, limitee en largeur et centree. */
+main {
+  max-width: 1000px;
+  padding: var(--space-3);
+  margin: 0 auto;
+}
+
+/* Mise en forme generale de l'en-tete. */
+header {
+  position: relative;
+  background-color: #fff;
+  color: #000;
+  padding: var(--space-4);
+  border-bottom: 3px solid #E43F6F;
+}
+
+/* Titres : police principale avec une police de secours. */
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", Arial, sans-serif;
+}
+
+/* Texte de presentation situe sous ou apres le titre principal. */
+.slogan {
+  text-align: center;
+  color: #d4a24c;
+}
+
+/* Mise en valeur des prix. */
+.prix {
+  color: #E43F6F;
+}
+
+/* Couleur generale des liens. */
+a {
+  color: #c0587e;
+}
+
+/* Liens du menu : lettres majuscules et texte noir. */
+nav a {
+  text-transform: uppercase;
+  color: black;
+}
+
+/* Pied de page sombre. */
+footer {
+  padding: var(--space-5);
+  background-color: #1d1a1a;
+  text-align: center;
+  margin-top: var(--space-6);
+  color: #fff8f0;
+}
+
+/* Repartition du contenu du pied de page en colonnes. */
+.footer-colonnes {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0;
+  text-align: left;
+}
+
+/* Titres dores du pied de page. */
+footer h3 {
+  color: #D4A24C;
+  font-family: "Playfair Display"
+}
+
+/* Ligne de droits reserves. */
+.copyright {
+  margin-top: var(--space-3);
+  font-size: 1rem;
+}
+
+
+/* ===== Header ===== */
+/* Barre d'en-tete qui reste visible en haut lors du defilement. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+  padding: 0 24px;
+  height: 64px;
+  background: #f17b9d
+}
+
+.header>.logo {
+  margin: 0;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.logo {
+  display: flex;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  align-items: left;
+}
+
+.header-title {
+  margin: 0 16px;
+  color: #fff;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  text-align: center;
+}
+
+/* ===== Menu (desktop) ===== */
+.nav ul {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav a {
+  display: block;
+  padding: 10px 16px;
+  border-radius: 6px;
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  background: #e086a0;
+  color: #fff;
+}
+
+/* Case a cocher invisible qui controle l'ouverture du menu mobile. */
+.menu-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Icone hamburger affichee uniquement sur les petits ecrans. */
+.hamburger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  position: relative;
+}
+
+.hamburger span,
+.hamburger span::before,
+.hamburger span::after {
+  position: absolute;
+  left: 10px;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform .3s, top .3s, background .3s;
+}
+
+.hamburger span {
+  top: 21px;
+}
+
+.hamburger span::before,
+.hamburger span::after {
+  content: "";
+  left: 0;
+}
+
+.hamburger span::before {
+  top: -7px;
+}
+
+.hamburger span::after {
+  top: 7px;
+}
+
+.menu-toggle:focus-visible+.hamburger {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+
+  /* Cache les liens destines uniquement au grand ecran. */
+  .desktop-only {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  /* Menu depliant place sous l'en-tete sur mobile. */
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #f88dab;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 0 16px;
+  }
+
+  .nav li+li {
+    border-top: 1px solid #fc9bb6;
+  }
+
+  .nav a {
+    padding: 16px 8px;
+    border-radius: 0;
+  }
+
+  .menu-toggle:checked~.nav,
+  .nav.ouvert {
+    max-height: 400px;
+    padding-bottom: 12px;
+  }
+
+  .menu-toggle:checked+.hamburger span {
+    background: transparent;
+  }
+
+  .menu-toggle:checked+.hamburger span::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .menu-toggle:checked+.hamburger span::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+}
+
+/* ===== Contenu principal ===== */
+/* Mise en page des textes principaux. */
+main {
+  max-width: 800px;
+  margin: 48px auto;
+  padding: 0 24px;
+  line-height: 1.6;
+}
+
+main h1 {
+  margin-bottom: 16px;
+}
+
+main p {
+  margin-bottom: 12px;
+  color: #070707;
+}
+
+nav a {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: #eb95ae;
+}
+
+/* Images responsives : elles restent dans la largeur disponible. */
+img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== Tableaux ===== */
+/* Supprime les espaces entre les bordures du tableau. */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* Bordures et espacement communs aux cellules. */
+th,
+td {
+  border: 1px solid #DDD;
+  padding: var(--space-3);
+  text-align: left;
+}
+
+.thead {
+  background-color: #f17497;
+  color: white;
+}
+
+/* ===== Formulaire de contact ===== */
+/* Conteneur blanc du formulaire. */
+.contact-form {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: var(--space-4);
+  background-color: #f5d0f3a6;
+  border: 1px solid rgba(247, 197, 211, 0.814);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(237, 206, 236, 0.745);
+}
+
+
+
+
+.lilia {
+  font-size: 30 rem;
+  color: #e688a3;
+
+}
+
+/* Centre horizontalement les boutons. */
+.button-container {
+  display: flex;
+  justify-content: center;
+}
+
+
+/* Carte contenant une carte Google Maps ou un plan. */
+.location-map {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: 450px;
+  margin: 0 auto;
+  border: 0;
+}
+
+/* Sections avec bordure du formulaire. */
+.contact-form fieldset {
+  min-width: 0;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid #dfbbb1;
+  border-radius: 10px;
+  background-color: #fff;
+}
+
+.contact-form fieldset:last-child {
+  margin-bottom: 0;
+}
+
+.contact-form legend {
+  padding: 0 var(--space-2);
+  color: #e987a2;
+  font-weight: 700;
+}
+
+.contact-form fieldset>p {
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form input[type="number"],
+.contact-form select {
+  box-sizing: border-box;
+  width: 100%;
+  margin: var(--space-1) 0 var(--space-3);
+}
+
+.contact-form input[type="radio"] {
+  width: auto;
+  padding: 0;
+  margin: 0 var(--space-2) 0 0;
+  vertical-align: middle;
+  accent-color: #e27896;
+}
+
+.contact-form input[type="radio"]+label {
+  display: inline;
+  margin: 0 var(--space-3) 0 0;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+.deux-colones {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.deux-colones>* {
+  flex: 1;
+}
+
+
+.contact-form fieldset>label {
+  display: block;
+}
+
+.contact-form li {
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 8px;
+  background-color: #FFF8F0;
+}
+                                                              
+/* Retire la marge du dernier element de liste. */
+.contact-form li:last-child {
+  margin-bottom: 0;
+}
+
+/* Nom du produit affiche dans le formulaire. */
+.contact-form .product-name {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: #2d1c17;
+}
+                                                                     
+/* Permet le defilement horizontal si le tableau est trop large. */                                                                                                   
+.table-container {
+  overflow-x: auto;
+}
+
+/* Tableau de produits adapte a sa zone. */
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-table th,
+.product-table td {
+  padding: var(--space-2);
+  text-align: center;
+}
+
+.product-table img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* ===== Boutons ===== */
+/* Zone qui contient les boutons. */
+.bouton1 {
+  display: flex;
+  justify-content: center;
+}
+
+/* Bouton rose arrondi reutilisable. */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  min-height: 46px;
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid #f17a9c;
+  background-color: #ee7597;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: 999px;
+  text-align: center;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+/* Apparence au survol de la souris. */
+.bouton:hover {
+  background-color: #D4A24C;
+  border-color: #D4A24C;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Contour visible pour la navigation au clavier. */
+.bouton:focus-visible {
+  outline: 3px solid #D4A24C;
+  outline-offset: 3px;
+}
+
+/* Retour a la position normale pendant l'appui. */
+.bouton:active {
+  transform: translateY(0);
+}
+
+/* Apparence d'un bouton inutilisable. */
+.bouton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Supprime les transitions si l'utilisateur reduit les animations. */
+@media (prefers-reduced-motion: reduce) {
+  .bouton {
+    transition: none;
+  }
+}
+
+/* ===== Elements HTML supplementaires ===== */
+/* Espacement et separation des sections. */
+section {
+  padding: var(--space-3);
+  margin-bottom: var(--space-5);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Encadre le contenu secondaire avec une bordure doree. */
+aside {
+  padding: var(--space-4);
+  background-color: #e989b68f;
+  border-left: 4px solid goldenrod;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Centre les images accompagnees d'une legende. */
+figure {
+  margin: 0;
+  text-align: center;
+  border-radius: 8px;
+}
+
+/* Mise en forme des citations. */
+blockquote {
+  font-style: italic;
+  font-size: 1.3rem;
+  color: firebrick;
+  border-left: 4px solid #dd7c98;
+  padding-left: var(--space-4);
+  margin: var(--space-5) 0;
+}
+
+/* Etiquettes des champs de formulaire. */
+label {
+  font-weight: bold;
+  display: block;
+  margin-top: var(--space-2);
+}
+
+/* Apparence commune des champs saisis par l'utilisateur. */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font: inherit;
+}
+
+/* Retire les puces des listes HTML. */
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+/* Photo ronde utilisee pour les membres de l'equipe. */
+.team-photo {
+  border-radius: 50%;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+}
+
+/* Ligne flexible regroupant un titre et son decor. */
+.title-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+
+}
+
+iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+/* ===== Cartes des specialites ===== */
+/* Conteneur flexible permettant le retour des cartes a la ligne. */
+.specialites-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin: 2xp;
+}
+
+/* Carte individuelle avec image et texte. */
+.specialite-card {
+  flex: 1 1 220px;
+
+  overflow: hidden;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.specialite-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.specialite-card h3,
+.specialite-card p {
+  margin: var(--space-2) var(--space-3);
+}
+
+.logo {
+  display: flex;
+  width: 50px;
+  justify-content: left;
+}
+
+/* ===== Animation du sticker ===== */
+/* Agrandit puis retablit la taille normale du sticker. */
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* Immobilise l'animation pour les personnes sensibles aux mouvements. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-sticker {
+    animation: none;
+  }
+}
+
+/* ===== Adaptation mobile ===== */
+/* Ajustements generaux pour les petits ecrans. */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .deux-colonnes {
+    flex-direction: column;
+  }
+
+  specialites-cards {
+    width: 100%;
+  }
+
+  footer-colonnes {
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .table-container {
+    overflow-x: auto;
+
+  }
+
+}
+
+/* ===== Carrousel ===== */
+/* Cadre visible autour du carrousel. */
+.carosel-container {
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e8c5a5;
+  border-radius: 16px;
+  background: #fff8f0;
+  color: #38251b;
+  text-align: center;
+}
+
+/* Titre du carrousel. */
+.carosel-container h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+/* Une seule colonne permet d'empiler les cartes du carrousel. */
+.specialites-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+/* Une diapositive est masquee par defaut. */
+.carousel-slide {
+  min-height: 210px;
+  display: none;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+}
+
+/* Seule la diapositive portant la classe actif est affichee. */
+.carousel-slide.actif {
+  display: grid;
+}
+
+/* Ajuste la taille de l'image dans chaque diapositive. */
+.carousel-slide img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Retire les marges du titre et du texte des diapositives. */
+.carousel-slide h3,
+.carousel-slide p {
+  margin: 0;
+}
+
+/* Taille des pictogrammes affiches dans le carrousel. */
+.carousel-emoji {
+  font-size: 56px;
+}
+
+/* Ligne contenant les boutons precedent/suivant. */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Boutons de navigation du carrousel. */
+.carousel-controls button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #6d3e2a;
+  color: white;
+  cursor: pointer;
+}
+
+/* Couleur des boutons au survol. */
+.carousel-controls button:hover {
+  background: #4c291c;
+}
+
+/* Apparence sombre du cadre du carrousel. */
+body.sombre .carosel-container {
+  border-color: #76533e;
+  background: #342820;
+  color: #fff8f0;
+}
+
+/* CSS */
+#retour-haut {
+  position: fixed;
+  /* reste au même endroit de l'écran */
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: none;
+  /* caché au départ */
+}
+
+#retour-haut.visible {
+  display: block;
+}
+
+/* CSS */
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 15px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  background-color: #c0587e;
+  border-radius: 16ex;
+}
+
+.faq-reponse {
+  display: none;
+  /* réponse cachée par défaut */
+  padding: 0 15px;
+  background-color: #ea86aa;
+  border-radius: 16ex;
+}
+
+
+.faq-item.active .faq-reponse {
+  display: block;
+}
+
+
+.erreur {
+  color: #C0392B;
+  font-size: 0.85rem;
+  margin: 4px 0 0;
+}
+
+.champ-erreur {
+  border: 2px solid #C0392B;
+}
+.cache {
+ display: none;
+}
+#confirmation {
+ background-color: #E8F5E9;
+ border-left: 5px solid #2E7D32;
+ padding: 15px;
+ margin-top: 20px;
+}
+/* CSS : le bouton actif est mis en valeur */
+.filtre.actif {
+  background-color: #C0587E;
+  color: white;
+}
+
+.filtres-produits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.filtre {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid #C0587E;
+  border-radius: 999px;
+  background-color: #fff;
+  color: #2d1c17;
+  font: inherit;
+  cursor: pointer;
+}
+
+.filtre:hover,
+.filtre:focus-visible {
+  background-color: #C0587E;
+  color: #fff;
+}
+
+.liste-produits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.carte {
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.carte img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.carte h3,
+.carte p {
+  margin: var(--space-2) var(--space-3);
+}
+
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: calc(14px + var(--i) * 3px);
+  left: calc(var(--i) * 12% - 4%);
+  opacity: 0;
+  animation: floatUp calc(6s + var(--i) * 1s) linear infinite;
+  animation-delay: calc(var(--i) * -1.5s);
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.7; }
+  100% { transform: translateY(-110vh) rotate(720deg) scale(0.5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart { animation: none; }
+}   
+/* ===== Animations du site ===== */
+@keyframes logo-arrivee {
+  from {
+    opacity: 0;
+    transform: scale(.7) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes slogan-arrivee {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes diapositive-arrivee {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.header .logo {
+  animation: logo-arrivee .7s cubic-bezier(.2,.75,.25,1) both;
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.header .logo:hover {
+  transform: scale(1.08) rotate(3deg);
+  filter: drop-shadow(0 4px 5px rgba(90, 31, 55, .25));
+}
+
+.slogan {
+  animation: slogan-arrivee .8s .15s ease both;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.deux-colonnes {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.deux-colonnes > * {
+  flex: 1;
+}
+
+.deux-colonnes figure img {
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+
+.deux-colonnes figure:hover img {
+  transform: translateY(-6px) scale(1.025);
+  box-shadow: 0 14px 28px rgba(117, 61, 79, .18);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.reveal.visible {
+  animation: apparition .65s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.specialite-card,
+.carte,
+main section,
+.contact-form fieldset {
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+
+.specialite-card:hover,
+.carte:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 25px rgba(117, 61, 79, .16);
+}
+
+.specialite-card img,
+.carte img,
+.team-photo {
+  transition: transform .45s ease, filter .45s ease;
+}
+
+.specialite-card:hover img,
+.carte:hover img {
+  transform: scale(1.035);
+}
+
+.team-photo:hover {
+  transform: scale(1.05) rotate(1deg);
+  filter: saturate(1.08);
+}
+
+.carousel-slide.actif {
+  animation: diapositive-arrivee .45s ease both;
+}
+
+.carousel-controls button {
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.carousel-controls button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 14px rgba(76, 41, 28, .18);
+}
+
+.faq-question {
+  transition: background-color .25s ease, transform .25s ease;
+}
+
+.faq-question:hover {
+  background-color: #ad4d70;
+  transform: translateX(4px);
+}
+
+.faq-reponse {
+  transform-origin: top;
+  animation: apparition .35s ease both;
+}
+
+.filtre,
+.bouton,
+#retour-haut {
+  transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease;
+}
+
+.filtre:hover,
+#retour-haut:hover {
+  transform: translateY(-2px);
+}
+
+#retour-haut {
+  background: #e43f6f;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(228, 63, 111, .32);
+  z-index: 20;
+}
+
+#retour-haut.visible {
+  animation: logo-arrivee .25s ease both;
+}
+
+.nav a[aria-current="page"] {
+  background: #fff;
+  color: #c0587e;
+}
+
+.carte {
+  animation: apparition .55s ease both;
+}
+
+@media (max-width: 768px) {
+  .deux-colonnes {
+    flex-direction: column;
+  }
+
+  .reveal {
+    transform: translateY(18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Carrousel animé ===== */
+@keyframes arrivee-de-droite {
+  from {
+    opacity: 0;
+    transform: translateX(55px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes arrivee-de-gauche {
+  from {
+    opacity: 0;
+    transform: translateX(-55px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes zoom-image-carousel {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes progression-carousel {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.carosel-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.carosel-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #e43f6f, #d4a24c);
+  transform-origin: left;
+  animation: progression-carousel 5s linear infinite;
+}
+
+.carousel-slide.actif.glisse-gauche {
+  animation: arrivee-de-gauche .55s cubic-bezier(.22,.75,.25,1) both;
+}
+
+.carousel-slide.actif.glisse-droite {
+  animation: arrivee-de-droite .55s cubic-bezier(.22,.75,.25,1) both;
+}
+
+.carousel-slide.actif img {
+  animation: zoom-image-carousel 5s ease-out both;
+}
+
+.carousel-slide.actif h3 {
+  animation: apparition .45s .12s ease both;
+}
+
+.carousel-slide.actif p {
+  animation: apparition .45s .22s ease both;
+}
+
+.carousel-controls button:active {
+  transform: translateY(1px) scale(.96);
+}
+
+#position-carousel {
+  min-width: 56px;
+  font-weight: 700;
+  color: #c0587e;
+  transition: transform .25s ease;
+}
